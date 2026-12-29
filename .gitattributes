@@ -1,1 +1,2 @@
 proprietary/vendor/etc/dolby/dax-default.xml -text whitespace=cr-at-eol
+proprietary/vendor/etc/dolby_vision.cfg -text -diff
