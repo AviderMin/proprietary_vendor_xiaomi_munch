@@ -2760,6 +2760,30 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
+    name: "libdrc",
+    owner: "xiaomi",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm: {
+            srcs: [
+                "proprietary/vendor/lib/libdrc.so",
+            ],
+            shared_libs: [
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "32",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
     name: "libfastcrc",
     owner: "xiaomi",
     strip: {
@@ -3314,7 +3338,7 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
-    name: "libssrec",
+    name: "libssrec_munch",
     owner: "xiaomi",
     strip: {
         none: true,
@@ -3322,7 +3346,7 @@ cc_prebuilt_library_shared {
     target: {
         android_arm: {
             srcs: [
-                "proprietary/vendor/lib/libssrec.so",
+                "proprietary/vendor/lib/libssrec_munch.so",
             ],
             shared_libs: [
                 "libaudioutils",
@@ -3333,6 +3357,30 @@ cc_prebuilt_library_shared {
                 "libaudioroute",
                 "libexpat",
                 "libprocessgroup",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "32",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "libsurround_3mic_proc",
+    owner: "xiaomi",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm: {
+            srcs: [
+                "proprietary/vendor/lib/libsurround_3mic_proc.so",
+            ],
+            shared_libs: [
                 "libc++",
                 "libc",
                 "libm",

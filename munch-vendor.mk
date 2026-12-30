@@ -413,6 +413,7 @@ PRODUCT_PACKAGES += \
     libcapiv2vop \
     libdolbyottcameracontrol \
     libdolbyvision \
+    libdrc \
     libfastcrc \
     libgcs-calwrapper \
     libgcs-ipc \
@@ -433,7 +434,8 @@ PRODUCT_PACKAGES += \
     libqtigef \
     libresampler \
     libsmwrapper \
-    libssrec \
+    libssrec_munch \
+    libsurround_3mic_proc \
     libwfdcodecv4l2_proprietary \
     libwfdcommonutils_proprietary \
     libwfdconfigutils_proprietary \
