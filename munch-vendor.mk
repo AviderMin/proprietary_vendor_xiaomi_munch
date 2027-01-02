@@ -411,6 +411,7 @@ PRODUCT_PACKAGES += \
     libcapiv2svacnn \
     libcapiv2svarnn \
     libcapiv2vop \
+    libdeccfg \
     libdolbyottcameracontrol \
     libdolbyvision \
     libdrc \
@@ -435,6 +436,9 @@ PRODUCT_PACKAGES += \
     libresampler \
     libsmwrapper \
     libssrec_munch \
+    libstagefright_soft_ddpdec \
+    libstagefright_softomx_munch \
+    libstagefrightdolby \
     libsurround_3mic_proc \
     libwfdcodecv4l2_proprietary \
     libwfdcommonutils_proprietary \
@@ -1122,6 +1126,7 @@ PRODUCT_PACKAGES += \
     vendor_lib_libEGL_adreno_so \
     vendor_lib_libGLESv2_adreno_so \
     vendor_lib_libq3dtools_adreno_so \
+    vendor_lib_libstagefrighthw_so \
     vendor_lib64_libEGL_adreno_so \
     vendor_lib64_libGLESv2_adreno_so \
     vendor_lib64_libq3dtools_adreno_so

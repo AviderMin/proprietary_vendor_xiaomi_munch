@@ -4,6 +4,7 @@
 
 soong_namespace {
     imports: [
+        "device/xiaomi/munch",
         "hardware/qcom-caf/common/libqti-perfd-client",
         "hardware/qcom-caf/sm8250",
         "hardware/qcom-caf/wlan",
@@ -2695,6 +2696,35 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
+    name: "libdeccfg",
+    owner: "xiaomi",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm: {
+            srcs: [
+                "proprietary/vendor/lib/libdeccfg.so",
+            ],
+            shared_libs: [
+                "libhidlbase",
+                "vendor.dolby.hardware.dms@2.0",
+                "libcutils",
+                "libutils",
+                "liblog",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "32",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
     name: "libdolbyottcameracontrol",
     owner: "xiaomi",
     strip: {
@@ -2732,6 +2762,7 @@ cc_prebuilt_library_shared {
                 "proprietary/vendor/lib/libdolbyvision.so",
             ],
             shared_libs: [
+                "libmunch_dv_alloc",
                 "libbase",
                 "libcodec2",
                 "libcodec2_vndk",
@@ -3358,6 +3389,98 @@ cc_prebuilt_library_shared {
                 "libaudioroute",
                 "libexpat",
                 "libprocessgroup",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "32",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "libstagefright_soft_ddpdec",
+    owner: "xiaomi",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm: {
+            srcs: [
+                "proprietary/vendor/lib/libstagefright_soft_ddpdec.so",
+            ],
+            shared_libs: [
+                "libhidlbase",
+                "vendor.dolby.hardware.dms@2.0",
+                "libdeccfg",
+                "libstagefright_omx",
+                "libstagefright_softomx_munch",
+                "libstagefright_foundation-v33",
+                "libutils",
+                "libcutils",
+                "libmedia_omx",
+                "liblog",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "32",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "libstagefright_softomx_munch",
+    stem: "libstagefright_softomx",
+    owner: "xiaomi",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm: {
+            srcs: [
+                "proprietary/vendor/lib/libstagefright_softomx.so",
+            ],
+            shared_libs: [
+                "libui_shim",
+                "libstagefright_foundation-v33",
+                "liblog",
+                "libui",
+                "libutils",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "32",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "libstagefrightdolby",
+    owner: "xiaomi",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm: {
+            srcs: [
+                "proprietary/vendor/lib/libstagefrightdolby.so",
+            ],
+            shared_libs: [
+                "libstagefright_softomx_munch",
+                "libstagefright_foundation-v33",
+                "libutils",
+                "liblog",
                 "libc++",
                 "libc",
                 "libm",
@@ -22848,6 +22971,13 @@ install_symlink {
     soc_specific: true,
     installed_location: "lib/libq3dtools_adreno.so",
     symlink_target: "/vendor/lib/egl/libq3dtools_adreno.so",
+}
+
+install_symlink {
+    name: "vendor_lib_libstagefrighthw_so",
+    soc_specific: true,
+    installed_location: "lib/libstagefrighthw.so",
+    symlink_target: "/vendor/lib/libstagefrightdolby.so",
 }
 
 install_symlink {
